@@ -6,10 +6,10 @@ import {
   mintermToBits,
 } from '../../math/karnaugh.js';
 import { KarnaughGrid, getLoopStyle } from '../KarnaughGrid.jsx';
-import { MathBlock, MathInline } from '../MathTex.jsx';
+import { MathBlock, MathInline, RichMathText } from '../MathTex.jsx';
 
 const KMAP_PRESETS = [
-  { label: 'Đề mẫu 01 (bẫy ȳzt)', minterms: [2, 6, 7, 8, 9, 11, 14] },
+  { label: 'Đề mẫu 01 (bẫy $\\bar{y}zt$)', minterms: [2, 6, 7, 8, 9, 11, 14] },
   { label: 'Biến thể 2 (3 tối tiểu)', minterms: [2, 3, 6, 8, 9, 11, 14] },
   { label: '4 góc + quấn ngang', minterms: [0, 2, 8, 10, 4, 6] },
   { label: 'Nhóm 8 ô quấn cột', minterms: [0, 4, 12, 8, 2, 6, 14, 10] },
@@ -79,7 +79,7 @@ export function Lab4Karnaugh() {
                 onClick={() => applyPreset(p.minterms)}
                 className="rounded-full border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/40 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 cursor-pointer hover:bg-amber-100 dark:hover:bg-amber-900/60"
               >
-                {p.label}
+                <RichMathText text={p.label} />
               </button>
             ))}
           </div>

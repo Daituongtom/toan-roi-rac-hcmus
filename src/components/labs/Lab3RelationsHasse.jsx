@@ -7,7 +7,7 @@ import {
   parseIntSet,
 } from '../../math/relations.js';
 import { HasseSvg } from '../HasseSvg.jsx';
-import { MathInline } from '../MathTex.jsx';
+import { MathInline, RichMathText } from '../MathTex.jsx';
 
 const INIT_MATRIX = [
   [1, 1, 0, 0],
@@ -107,7 +107,7 @@ export function Lab3RelationsHasse() {
           <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-sm font-bold text-slate-900 dark:text-zinc-50">
-                Click bật/tắt ô 0/1 của M_R
+                <RichMathText text="Click bật/tắt ô 0/1 của $M_{\mathcal{R}}$" />
               </div>
               <div className="flex items-center gap-1.5">
                 {[3, 4, 5].map((n) => (
@@ -136,7 +136,7 @@ export function Lab3RelationsHasse() {
                 }}
                 className="rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
               >
-                Đề mẫu 01 (|x-y| ≤ 1)
+                <RichMathText text="Đề mẫu 01 ($|x - y| \le 1$)" />
               </button>
               <button
                 type="button"

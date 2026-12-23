@@ -162,7 +162,7 @@ export function generateRandomExam() {
         latex: `\\frac{m}{n} = \\frac{${euc.mSimp}}{${euc.nSimp}},\\quad e = ${euc.e},\\quad \\frac{1}{${euc.e}} = \\frac{${euc.u}}{${mVal}} + \\frac{${euc.v}}{${nVal}} \\implies u = ${euc.u},\\; v = ${euc.v}.`,
       },
       {
-        label: `Câu b: Giải trong Z_${pSimp}`,
+        label: `Câu b: Giải trong $\\mathbb{Z}_{${pSimp}}$`,
         latex: congSol.steps.join(' \\\\ '),
       },
       {

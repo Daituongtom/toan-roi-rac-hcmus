@@ -146,7 +146,7 @@ export function QuizPage() {
             Chương {question.chapter}
           </span>
           <span className="rounded-md bg-rose-100 dark:bg-rose-950 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:text-rose-300">
-            {question.tag}
+            <RichMathText text={question.tag} />
           </span>
         </div>
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, AlertTriangle, Sparkles, Calculator } from 'lucide-react';
 import { analyzeResonance, solveSecondOrder } from '../../math/recurrence.js';
-import { MathBlock, MathInline } from '../MathTex.jsx';
+import { MathBlock, MathInline, RichMathText } from '../MathTex.jsx';
 
 const PRESETS = [
   {
@@ -27,7 +27,7 @@ const PRESETS = [
     a1: '-1',
   },
   {
-    label: 'Cộng hưởng kép (nhân n^2)',
+    label: 'Cộng hưởng kép (nhân $n^2$)',
     p: '-6',
     q: '9',
     beta: '3',
@@ -38,7 +38,7 @@ const PRESETS = [
     a1: '9',
   },
   {
-    label: 'Đa thức bậc 2 (β = 1)',
+    label: 'Đa thức bậc 2 ($\\beta = 1$)',
     p: '-2.5',
     q: '1',
     beta: '1',
@@ -154,25 +154,25 @@ export function Lab1Recurrence() {
                   onClick={() => applyPreset(pr)}
                   className="rounded-full border border-indigo-200 dark:border-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/40 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition cursor-pointer"
                 >
-                  {pr.label}
+                  <RichMathText text={pr.label} />
                 </button>
               ))}
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { label: 'p (hệ số a_{n+1})', val: p, set: setP },
-                { label: 'q (hệ số a_n)', val: q, set: setQ },
-                { label: 'β (cơ số vế phải)', val: beta, set: setBeta },
-                { label: 'c_2 (hệ số n^2)', val: c2, set: setC2 },
-                { label: 'c_1 (hệ số n)', val: c1, set: setC1 },
-                { label: 'c_0 (hằng số)', val: c0, set: setC0 },
-                { label: 'Điều kiện đầu a_0', val: a0, set: setA0 },
-                { label: 'Điều kiện đầu a_1', val: a1, set: setA1 },
+                { label: '$p$ (hệ số $a_{n+1}$)', val: p, set: setP },
+                { label: '$q$ (hệ số $a_n$)', val: q, set: setQ },
+                { label: '$\\beta$ (cơ số vế phải)', val: beta, set: setBeta },
+                { label: '$c_2$ (hệ số $n^2$)', val: c2, set: setC2 },
+                { label: '$c_1$ (hệ số $n$)', val: c1, set: setC1 },
+                { label: '$c_0$ (hằng số)', val: c0, set: setC0 },
+                { label: 'Điều kiện đầu $a_0$', val: a0, set: setA0 },
+                { label: 'Điều kiện đầu $a_1$', val: a1, set: setA1 },
               ].map((field) => (
                 <label key={field.label} className="block">
                   <span className="mb-1 block text-[11px] font-semibold text-slate-600 dark:text-zinc-400">
-                    {field.label}
+                    <RichMathText text={field.label} />
                   </span>
                   <input
                     type="text"
@@ -205,11 +205,13 @@ export function Lab1Recurrence() {
                         : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
                     }`}
                   >
-                    {solverResult.multiplicity === 0
-                      ? 'Không cộng hưởng (m = 0)'
-                      : solverResult.multiplicity === 1
-                        ? 'Cộng hưởng đơn (nhân n)'
-                        : 'Cộng hưởng kép (nhân n²)'}
+                    {solverResult.multiplicity === 0 ? (
+                      <RichMathText text="Không cộng hưởng ($m = 0$)" />
+                    ) : solverResult.multiplicity === 1 ? (
+                      <RichMathText text="Cộng hưởng đơn (nhân $n$)" />
+                    ) : (
+                      <RichMathText text="Cộng hưởng kép (nhân $n^2$)" />
+                    )}
                   </span>
                 </div>
               </div>
@@ -221,7 +223,7 @@ export function Lab1Recurrence() {
                     className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3.5"
                   >
                     <div className="mb-1 text-xs font-bold text-slate-700 dark:text-zinc-300">
-                      Bước {idx + 1}: {st.title}
+                      Bước {idx + 1}: <RichMathText text={st.title} />
                     </div>
                     <MathBlock tex={st.latex} />
                   </div>
@@ -231,7 +233,7 @@ export function Lab1Recurrence() {
               <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
                 <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-zinc-400">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                  Bảng kiểm chứng a_0 đến a_5 (truy hồi vs công thức tổng quát)
+                  <RichMathText text="Bảng kiểm chứng $a_0$ đến $a_5$ (truy hồi vs công thức tổng quát)" />
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
@@ -338,7 +340,7 @@ export function Lab1Recurrence() {
                     : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
                 }`}
               >
-                {resCheck.resonanceLabel}
+                {resCheck.resonanceLabel && <RichMathText text={resCheck.resonanceLabel} />}
               </div>
               <div className="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3">
                 <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-zinc-400">

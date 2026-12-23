@@ -15,7 +15,7 @@ import {
 import { CHAPTER_META, DEADLY_TRAPS, SPRINT_ROADMAP } from '../data/cheatsheetData.js';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
 import { ExamTimer } from '../components/ExamTimer.jsx';
-import { MathBlock } from '../components/MathTex.jsx';
+import { MathBlock, RichMathText } from '../components/MathTex.jsx';
 
 export function DashboardPage({ onNavigate }) {
   const [checkedMilestones, setCheckedMilestones] = useLocalStorage('trr-milestones', {});
@@ -159,7 +159,9 @@ export function DashboardPage({ onNavigate }) {
                 </span>
               </div>
 
-              <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">{ch.summary}</p>
+              <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
+                <RichMathText text={ch.summary} />
+              </p>
 
               <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-zinc-800">
                 <div
@@ -190,7 +192,7 @@ export function DashboardPage({ onNavigate }) {
                               : 'text-slate-700 dark:text-zinc-200'
                           }
                         >
-                          {m.label}
+                          <RichMathText text={m.label} />
                         </span>
                       </button>
                     </li>
@@ -245,7 +247,7 @@ export function DashboardPage({ onNavigate }) {
                       {trap.chapter}
                     </span>
                     <span className="text-sm font-bold text-rose-900 dark:text-rose-200">
-                      {trap.title}
+                      <RichMathText text={trap.title} />
                     </span>
                   </div>
                   {isOpen ? (
@@ -257,7 +259,7 @@ export function DashboardPage({ onNavigate }) {
                 {isOpen && (
                   <div className="border-t border-rose-200/60 dark:border-rose-900/50 bg-white dark:bg-zinc-900/80 px-3.5 py-3 space-y-1.5">
                     <p className="text-xs leading-relaxed text-slate-700 dark:text-zinc-300">
-                      {trap.detail}
+                      <RichMathText text={trap.detail} />
                     </p>
                     <MathBlock tex={trap.latex} className="text-sm" />
                   </div>
@@ -292,7 +294,7 @@ export function DashboardPage({ onNavigate }) {
                     {block.chapter}
                   </span>
                   <span className="text-sm font-bold text-slate-900 dark:text-zinc-100">
-                    {block.title}
+                    <RichMathText text={block.title} />
                   </span>
                 </div>
                 <ul className="space-y-1.5">
@@ -318,7 +320,7 @@ export function DashboardPage({ onNavigate }) {
                                 : 'text-slate-700 dark:text-zinc-200'
                             }
                           >
-                            {task}
+                            <RichMathText text={task} />
                           </span>
                         </button>
                       </li>

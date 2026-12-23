@@ -4,7 +4,7 @@ import { REAL_EXAMS, EXERCISE_BANK } from '../data/examData.js';
 import { generateRandomExam } from '../math/examGenerator.js';
 import { ExamTimer } from '../components/ExamTimer.jsx';
 import { StepReveal } from '../components/StepReveal.jsx';
-import { MathBlock, MathInline } from '../components/MathTex.jsx';
+import { MathBlock, RichMathText } from '../components/MathTex.jsx';
 
 export function ExamsPage() {
   const [view, setView] = useState('exams'); // 'exams' | 'bank'
@@ -111,7 +111,7 @@ export function ExamsPage() {
               {activeExam.name}
             </h2>
             <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-              {activeExam.subtitle}
+              <RichMathText text={activeExam.subtitle} />
             </p>
 
             <div className="mt-4 space-y-5">
@@ -122,7 +122,7 @@ export function ExamsPage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-zinc-50">
-                      {q.title}
+                      <RichMathText text={q.title} />
                     </h3>
                     <span className="rounded-full bg-indigo-100 dark:bg-indigo-950 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
                       Chương {q.chapter}
@@ -130,7 +130,7 @@ export function ExamsPage() {
                   </div>
                   {q.promptText && (
                     <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 mb-1">
-                      {q.promptText}
+                      <RichMathText text={q.promptText} />
                     </p>
                   )}
                   <MathBlock tex={q.promptLatex} className="text-sm sm:text-[15px]" />
@@ -182,10 +182,10 @@ export function ExamsPage() {
                     Ch.{ex.chapter}
                   </span>
                   <span className="rounded bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:text-zinc-300">
-                    {ex.group}
+                    <RichMathText text={ex.group} />
                   </span>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-zinc-50">
-                    {ex.title}
+                    <RichMathText text={ex.title} />
                   </h3>
                 </div>
                 <MathBlock tex={ex.promptLatex} className="text-sm" />

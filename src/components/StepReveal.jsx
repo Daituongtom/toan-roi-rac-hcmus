@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Eye, EyeOff, ChevronRight, CheckCircle2 } from 'lucide-react';
-import { MathBlock, MathInline } from './MathTex.jsx';
+import { MathBlock, MathInline, RichMathText } from './MathTex.jsx';
 import { HasseSvg } from './HasseSvg.jsx';
 import { KarnaughGrid } from './KarnaughGrid.jsx';
 import { solveKarnaugh } from '../math/karnaugh.js';
@@ -45,7 +45,7 @@ export function StepReveal({ steps = [], finalLatex = '', note = '', compact = f
               className="rounded-lg border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 p-3"
             >
               <div className="mb-1 text-xs font-bold text-indigo-700 dark:text-indigo-400">
-                {st.label}
+                <RichMathText text={st.label} />
               </div>
               {st.latex && <MathBlock tex={st.latex} className="text-sm sm:text-[15px]" />}
               {st.hasseElements && (
@@ -78,7 +78,7 @@ export function StepReveal({ steps = [], finalLatex = '', note = '', compact = f
 
           {allShown && note && !compact && (
             <p className="rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50/70 dark:bg-amber-950/30 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">
-              {note}
+              <RichMathText text={note} />
             </p>
           )}
         </div>

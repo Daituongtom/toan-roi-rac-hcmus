@@ -6,7 +6,7 @@ import {
   baseConvertAndAdd,
   fermatModPow,
 } from '../../math/numberTheory.js';
-import { MathBlock, MathInline } from '../MathTex.jsx';
+import { MathBlock, MathInline, RichMathText } from '../MathTex.jsx';
 
 export function Lab2NumberTheory() {
   const [tool, setTool] = useState('euclid'); // 'euclid' | 'congruence' | 'factor' | 'base'
@@ -43,7 +43,7 @@ export function Lab2NumberTheory() {
       <div className="flex flex-wrap gap-1.5">
         {[
           { id: 'euclid', label: 'Euclide & đổi chéo u, v' },
-          { id: 'congruence', label: 'Đồng dư Z_n' },
+          { id: 'congruence', label: 'Đồng dư $\\mathbb{Z}_n$' },
           { id: 'factor', label: 'Phân tích TSNT & ước số' },
           { id: 'base', label: 'Đổi cơ số & Fermat' },
         ].map((t) => (
@@ -57,7 +57,7 @@ export function Lab2NumberTheory() {
                 : 'border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300'
             }`}
           >
-            {t.label}
+            <RichMathText text={t.label} />
           </button>
         ))}
       </div>
@@ -351,13 +351,17 @@ export function Lab2NumberTheory() {
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3">
-                  <div className="text-[11px] text-slate-500 dark:text-zinc-400">Ước nguyên dương τ(A)</div>
+                  <div className="text-[11px] text-slate-500 dark:text-zinc-400">
+                    <RichMathText text="Ước nguyên dương $\tau(A)$" />
+                  </div>
                   <div className="font-mono text-2xl font-bold text-sky-600 dark:text-sky-400">
                     {fact.tauPositive}
                   </div>
                 </div>
                 <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/60 dark:bg-rose-950/30 p-3">
-                  <div className="text-[11px] text-rose-700 dark:text-rose-400">Ước nguyên (2·τ)</div>
+                  <div className="text-[11px] text-rose-700 dark:text-rose-400">
+                    <RichMathText text="Ước nguyên ($2\tau$)" />
+                  </div>
                   <div className="font-mono text-2xl font-bold text-rose-600 dark:text-rose-400">
                     {fact.tauInteger}
                   </div>
@@ -371,7 +375,9 @@ export function Lab2NumberTheory() {
                   </div>
                 </div>
                 <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3">
-                  <div className="text-[11px] text-slate-500 dark:text-zinc-400">Ước nguyên thủy (2^t)</div>
+                  <div className="text-[11px] text-slate-500 dark:text-zinc-400">
+                    <RichMathText text="Ước nguyên thủy ($2^t$)" />
+                  </div>
                   <div className="font-mono text-2xl font-bold text-indigo-600 dark:text-indigo-400">
                     {fact.unitaryCount}
                   </div>

@@ -162,10 +162,10 @@ export function analyzeResonance(aVal, bVal, cVal, betaVal, degree) {
 
   const label =
     multiplicity === 0
-      ? 'Không cộng hưởng (β không là nghiệm PTĐT)'
+      ? 'Không cộng hưởng ($\\beta$ không là nghiệm PTĐT)'
       : multiplicity === 1
-        ? 'Cộng hưởng đơn (β là nghiệm đơn PTĐT): nhân thêm n'
-        : 'Cộng hưởng kép (β là nghiệm kép PTĐT): nhân thêm n²';
+        ? 'Cộng hưởng đơn ($\\beta$ là nghiệm đơn PTĐT): nhân thêm $n$'
+        : 'Cộng hưởng kép ($\\beta$ là nghiệm kép PTĐT): nhân thêm $n^2$';
 
   return {
     ...charInfo,
@@ -462,7 +462,7 @@ export function solveSecondOrder({ p, q, beta, polyCoeffs, a0, a1 }) {
   }
 
   steps.push({
-    title: 'Thay điều kiện đầu vào nghiệm tổng quát a_n = a_n^{(h)} + a_n^{(p)}',
+    title: 'Thay điều kiện đầu vào nghiệm tổng quát $a_n = a_n^{(h)} + a_n^{(p)}$',
     latex: `\\begin{cases} a_0 = ${init0.toLatex()} \\\\ a_1 = ${init1.toLatex()} \\end{cases} \\implies c_1 = ${c1.toLatex()},\\; c_2 = ${c2.toLatex()}`,
   });
 

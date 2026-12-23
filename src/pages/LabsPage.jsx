@@ -4,9 +4,11 @@ import { Lab2NumberTheory } from '../components/labs/Lab2NumberTheory.jsx';
 import { Lab3RelationsHasse } from '../components/labs/Lab3RelationsHasse.jsx';
 import { Lab4Karnaugh } from '../components/labs/Lab4Karnaugh.jsx';
 
+import { RichMathText } from '../components/MathTex.jsx';
+
 const LAB_TABS = [
   { id: 'lab1', label: 'Lab 1: Đệ quy (Ch.4)', accent: 'bg-indigo-600' },
-  { id: 'lab2', label: 'Lab 2: Euclide & Z_n (Ch.5)', accent: 'bg-sky-600' },
+  { id: 'lab2', label: 'Lab 2: Euclide & $\\mathbb{Z}_n$ (Ch.5)', accent: 'bg-sky-600' },
   { id: 'lab3', label: 'Lab 3: Ma trận & Hasse (Ch.6)', accent: 'bg-emerald-600' },
   { id: 'lab4', label: 'Lab 4: Karnaugh 4 biến (Ch.7)', accent: 'bg-amber-500 text-slate-950' },
 ];
@@ -39,7 +41,7 @@ export function LabsPage() {
                   : 'border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800'
               }`}
             >
-              {lab.label}
+              <RichMathText text={lab.label} />
             </button>
           );
         })}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, Lightbulb, ClipboardCheck, ChevronDown, ChevronUp } from 'lucide-react';
 import { CHEATSHEET_SECTIONS } from '../data/cheatsheetData.js';
-import { MathBlock } from '../components/MathTex.jsx';
+import { MathBlock, RichMathText } from '../components/MathTex.jsx';
 
 export function CheatsheetPage() {
   const [activeId, setActiveId] = useState(CHEATSHEET_SECTIONS[0].id);
@@ -72,7 +72,7 @@ export function CheatsheetPage() {
       <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold text-slate-900 dark:text-zinc-50">
-            {section.title}
+            <RichMathText text={section.title} />
           </h2>
           <span className="rounded-full bg-slate-100 dark:bg-zinc-800 px-3 py-1 text-xs font-bold text-slate-700 dark:text-zinc-300">
             Trọng số: {section.weight}
@@ -86,7 +86,7 @@ export function CheatsheetPage() {
               className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/60 p-4 space-y-3"
             >
               <h3 className="text-sm font-bold text-indigo-700 dark:text-indigo-400">
-                {block.heading}
+                <RichMathText text={block.heading} />
               </h3>
 
               <div className="space-y-2.5">
@@ -96,7 +96,7 @@ export function CheatsheetPage() {
                     className="rounded-lg border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3"
                   >
                     <div className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 mb-1">
-                      {f.label}
+                      <RichMathText text={f.label} />
                     </div>
                     <MathBlock tex={f.latex} className="text-sm sm:text-base" />
                   </div>
@@ -106,7 +106,7 @@ export function CheatsheetPage() {
               {showTips && block.tip && (
                 <div className="flex items-start gap-2 rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50/70 dark:bg-amber-950/30 p-3 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
                   <Lightbulb className="h-4 w-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
-                  <span>{block.tip}</span>
+                  <RichMathText text={block.tip} />
                 </div>
               )}
             </div>
@@ -139,7 +139,9 @@ export function CheatsheetPage() {
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
                   {i + 1}
                 </span>
-                <span className="leading-relaxed">{step}</span>
+                <span className="leading-relaxed">
+                  <RichMathText text={step} />
+                </span>
               </li>
             ))}
           </ol>
@@ -170,7 +172,7 @@ export function CheatsheetPage() {
               className="flex items-start gap-2 text-xs sm:text-sm text-rose-900 dark:text-rose-200"
             >
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-600" />
-              <span>{t}</span>
+              <RichMathText text={t} />
             </li>
           ))}
         </ul>

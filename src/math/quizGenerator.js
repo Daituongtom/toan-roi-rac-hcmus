@@ -188,7 +188,7 @@ function genCh5ModInverse() {
   return {
     id: `q5-inv-${Date.now()}-${randInt(1, 999)}`,
     chapter: 5,
-    tag: 'Nghịch đảo Z_n',
+    tag: 'Nghịch đảo $\\mathbb{Z}_n$',
     prompt: `Cho $(${euc.r})\\cdot ${mod} + (${euc.s})\\cdot ${a} = 1$. Nghịch đảo $(\\overline{${a}})^{-1}$ trong $\\mathbb{Z}_{${mod}}$ là:`,
     ...shuffleWithCorrect(`$\\overline{${inv}}$`, uniqueWrong),
     explanation: `Lấy đồng dư theo modulo ${mod}: $(${euc.s})\\cdot ${a} \\equiv 1 \\pmod{${mod}} \\implies (\\overline{${a}})^{-1} = \\overline{${euc.s}} = \\overline{${inv}}$.`,
@@ -206,7 +206,7 @@ function genCh5CongruenceCount() {
   return {
     id: `q5-cnt-${Date.now()}-${randInt(1, 999)}`,
     chapter: 5,
-    tag: 'Số nghiệm trên Z_n',
+    tag: 'Số nghiệm trên $\\mathbb{Z}_n$',
     prompt: `Phương trình $\\overline{${a}}x = \\overline{${b}}$ trong $\\mathbb{Z}_{${mod}}$ có bao nhiêu nghiệm?`,
     ...shuffleWithCorrect(correct, ['1 nghiệm duy nhất', `${g - 1 || 1} nghiệm`, `${g + 1} nghiệm`, `${g + 2} nghiệm`, 'Vô nghiệm']),
     explanation: `Ta có $d = (${a}, ${mod}) = ${g}$. ${divides ? `Vì $${g} \\mid ${b}$ nên phương trình có đúng ${g} nghiệm phân biệt trong $\\mathbb{Z}_{${mod}}$!` : `Vì $${g} \\nmid ${b}$ nên phương trình vô nghiệm.`}`,
