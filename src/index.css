@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Smooth horizontal overflow for long KaTeX equations on mobile */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+  margin: 0.5rem 0 !important;
+}
+
+.math-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184 / 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139 / 0.65);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgb(82 82 91 / 0.7);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgb(113 113 122 / 0.85);
+}
+
+/* Diagonal hatching classes for overlapping Karnaugh cells */
+.hatch-0 {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 63, 94, 0.16),
+    rgba(244, 63, 94, 0.16) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+.hatch-1 {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(14, 165, 233, 0.16),
+    rgba(14, 165, 233, 0.16) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+.hatch-2 {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(16, 185, 129, 0.15),
+    rgba(16, 185, 129, 0.15) 3px,
+    transparent 3px,
+    transparent 9px
+  );
+}
+.hatch-3 {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.16),
+    rgba(245, 158, 11, 0.16) 3px,
+    transparent 3px,
+    transparent 9px
+  );
+}
+.hatch-4 {
+  background-image: repeating-linear-gradient(
+    -60deg,
+    rgba(168, 85, 247, 0.16),
+    rgba(168, 85, 247, 0.16) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+.hatch-5 {
+  background-image: repeating-linear-gradient(
+    60deg,
+    rgba(236, 72, 153, 0.16),
+    rgba(236, 72, 153, 0.16) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
